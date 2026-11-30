@@ -1,0 +1,52 @@
+---
+title: "Ethical implications of data"
+description: "Examining 23andMe's sale of customer DNA"
+execute:
+  echo: true
+  message: false
+  warning: false
+author: Andy Xiao
+format: 
+    html:
+        fontsize: 1.3em
+        code-fold: true
+        fig-width: 15
+        fig-height: 15
+        code-summary: "Show code"
+---
+![](23andMeLogo_cropped.png){width=200px fig-align="center"}
+
+## Background
+23andMe is a genetic testing company where customers can mail in a saliva sample and receive reports about their ancestry and health traits. The company grew popular over the years and built a very large genetic database from around 13 million customers by 2025 (Grantham-Philips & The Associated Press, 2025). Alongside ancestry and health reports, 23andMe also used this database to power an algorithm that compares each customer's DNA with others in the database to match people with likely family members. In March 2025, 23andMe filed for bankruptcy and sold its customers' genetic data and samples to TTAM Research Institute for $305 million (Ruwitch, 2025). The sale caused major controversy, and 27 states and the District of Columbia sued to block the transaction, arguing that customers' genetic data should not be sold without their consent (Grantham-Philips & The Associated Press, 2025). This transaction raised the question of whether consent can carry over when a company and its data are sold to someone else.
+
+## Consent
+
+The consent structure for recruiting participants was based on informed consent. Informed consent is when people understand how their data will be used and voluntarily agree to share it. When customers purchased a kit, they agreed to give their DNA to 23andMe in exchange for ancestry and health reports, and they could separately opt in to research participation (23andMe, 2026). Customers were aware of these uses of their data, but they never consented to their data one day being sold to another company. For the transaction itself, informed consent was not obtained. Before the sale closed, customers in the database were emailed and told they could delete their data or opt out of research (Grantham-Philips & The Associated Press, 2025). However, although participants were given an option, the sale went ahead regardless, and customers had to take action themselves to delete their information rather than being asked to agree. 27 states and the District of Columbia sued to block the transaction, arguing that customers' data was being sold without their consent, stating that the email gave customers notice of the sale, but not a real chance to consent to it. This case shows that informed consent for unforeseen applications is not possible, as customers who mailed in a sample for ancestry reports could not have predicted their data would be sold.
+
+## Permission
+
+23andMe's permission structure, which determined who was allowed to access and transfer the data, was based on the company's own rules and on state laws. The company's privacy statement said that 23andMe would not sell or transfer customers' genetic data unless the buyer was a qualifying research institution and the research institution also agreed to adopt 23andMe's privacy statement. TTAM agreed to adopt 23andMe's privacy policy and continued to allow customers to delete their data or opt out of research (Grantham-Philips & The Associated Press, 2025). Therefore, under the company's own rules, the transaction was allowed. However, California believed the sale should not be allowed because it violated its state law, which requires a company to get each customer's clear permission before transferring their genetic data (Office of the Attorney General, State of California, 2026). Customers were never asked to agree to the transfer, and if they did nothing to opt out, their data was sold anyway. California argued that this did not meet the law's requirement, but the courts allowed the sale to go through, and California later settled with 23andMe for $6 million (Office of the Attorney General, State of California, 2026). So was the permission structure followed? Technically, yes, since 23andMe followed its own rules and the courts approved the sale. However, customers were only given the option to opt out, not asked to agree, when their data was exchanged.
+
+## Is the data identifiable?
+
+By definition, a person's DNA is unique to them, and anonymity can never be guaranteed as it can often be re-identified. In regards to the transaction, the data that was sold was fully identifiable, as TTAM bought the entire database, including customers' account information and genetic data (Grantham-Philips & The Associated Press, 2025). Under 23andMe's privacy statement, it states that the research data is de-identified and pooled into summary results (23andMe, 2026). However, the privacy statement never describes how the process of de-identification works, and de-identification around DNA is very difficult to anonymize, as DNA is unique to each person. Additionally, DNA also reveals information about relatives. This raises an ethical concern that a single customer's sample can expose family members who never bought a testing kit and never had the chance to opt out of anything. 
+
+## Is the data being used in unintended ways from the original study?
+
+When customers sent their DNA to 23andMe, they expected it to be used to produce ancestry reports and health reports. They did not expect their data to be sold as a financial asset. TTAM, a nonprofit research institute, agreed to follow 23andMe's privacy policies, which means it will not voluntarily share the data with employers or insurers and will only give data to law enforcement with a warrant or court order (23andMe, 2026). Although these policies currently protect customer data, privacy policies can be changed. Overall, the data was used in an unintended way, as customers shared their data to get information about themselves, but this data ended up being sold. 
+
+## Who benefits and who is neglected? What were the ethical violations in interest of?
+
+23andMe's sale of its genetic data to TTAM set a precedent for treating genetic data as a financial asset. The beneficiaries of this deal were 23andMe, which was able to raise $305 million to repay the money the company owed, and TTAM, which gained one of the largest genetic databases in the world. The deal also benefits TTAM's researchers, as the data is kept for genetic research. However, this deal neglects 23andMe's customers, as their DNA was sold without them being asked to agree, with only an option to opt out. More importantly, the sale also harms customers' family members, whose genetic information could be exposed even though they never purchased a testing kit or gave consent. This case's ethical violations were mainly in the interest of profit, as 23andMe was able to sell its customers' data to pay off its debts.
+
+
+## Sources
+23andMe. (2026). Privacy statement (last updated May 19, 2026). https://www.23andme.org/legal/privacy/full-version/
+
+Grantham-Philips, W., & The Associated Press. (2025, July 1). 23andMe founder Anne Wojcicki just got the greenlight to buy back her company for $305 million after it lost 98% of its previous value. Fortune. https://fortune.com/2025/07/01/23andme-sale-ceo-anne-wojcicki-dna-test-health/
+
+Office of the Attorney General, State of California. (2026, October 19). Attorney General Bonta secures $6 million settlement in 23andMe litigation [Press release]. https://oag.ca.gov/news/press-releases/attorney-general-bonta-secures-6-million-settlement-23andme-litigation
+
+Ruwitch, J. (2025, June 30). Judge OKs sale of 23andMe — and its trove of DNA data — to a nonprofit led by its founder. NPR. https://www.npr.org/2025/06/30/nx-s1-5451398/23andme-sale-approved-dna-data
+
+Williams, K. (2025, May 2). Concern over potential 23andMe data sale highlights weaknesses of state privacy laws. Electronic Privacy Information Center (EPIC). https://epic.org/concern-over-potential-23andme-data-sale-highlights-weaknesses-of-state-privacy-laws/

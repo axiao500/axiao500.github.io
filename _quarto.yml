@@ -18,6 +18,8 @@ website:
           text: New York Times
         - href: Project3.qmd
           text: Blackjack
+        - href: Project4.qmd
+          text: 23andMe Ethics
 
 
 format:
