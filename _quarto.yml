@@ -20,6 +20,8 @@ website:
           text: Blackjack
         - href: Project4.qmd
           text: 23andMe Ethics
+        - href: Project5.qmd
+          text: Traffic Stops in Nebraska
 
 
 format:

@@ -1,0 +1,223 @@
+---
+title: "Traffic Stops in Nebraska"
+description: "Analyzing traffic stops by county and searches by race using the Stanford Open Policing Project"
+execute:
+  echo: true
+  message: false
+  warning: false
+author: Andy Xiao
+format: 
+    html:
+        fontsize: 1.3em
+        code-fold: true
+        fig-width: 8
+        fig-height: 5
+        code-summary: "Show code"
+---
+## Introduction
+Using a SQL dataset of traffic stops from 2002-2016, I want to analyze it for my home state of Nebraska. First, I want to create a heatmap visualization of total vehicle stops by county. Due to the massive difference in population density in the state, with much of the population residing in the eastern half, I expect a skewed heatmap in which the Douglas, Sarpy, and Lancaster counties dominate the heatmap as they encompass the two largest cities of Omaha and Lincoln. To counteract the population, I plan to create a visualization which also factors in the population of each county to find which counties have the highest number of vehicular traffic stops based on population. Additionally I want to compare Nebraska's traffic stops with other states from different regions to compare the differences.
+
+## Nebraska Counties
+First we need to connect to the SQL database.
+```{r}
+Sys.setenv(MARIADB_TLS_DISABLE_PEER_VERIFICATION = 1)
+con_traffic <- DBI::dbConnect(
+
+  RMariaDB::MariaDB(),
+
+  dbname = "traffic",
+
+  host = Sys.getenv("TRAFFIC_HOST"),
+
+  user = Sys.getenv("TRAFFIC_USER"),
+
+  password = Sys.getenv("TRAFFIC_PWD")
+
+)
+```
+
+We can pull the total number of vehicular stops that reported a county name, then we can group by the county to find the total amount of stops for each county. We will drop the NAs in order to have a cleaner visualization.
+```{sql}
+--| connection: con_traffic
+--| max.print: -1
+--| output.var: "Nebraska_stops_by_county"
+SELECT LOWER(REPLACE(county_name, ' County', '')) AS county,
+       COUNT(*) AS num_stops
+FROM ne_statewide_2020_04_01 
+WHERE county_name is NOT NULL AND type = "vehicular"
+GROUP BY county
+ORDER BY num_stops DESC;
+```
+
+
+There is a large amount of stops in which the county name was not entered, here we can see that the majority of these cases came from the Nebraska State Agency. This is likely because the Nebraska State Agency is not tied to a specific county and and is patrolling the highways.
+```{sql}
+--| connection: con_traffic
+--| max.print: -1
+SELECT department_name, COUNT(*) AS n_missing
+FROM ne_statewide_2020_04_01
+WHERE county_name IS NULL
+GROUP BY department_name
+ORDER BY n_missing DESC;
+
+```
+
+By taking the grouped total of vehicular stops from 2002 - 2026 we can create a heat map visual of Nebraska to analyze traffic stops in each county. When we create the visual with the raw numbers, the earlier assumption was correct as the 3 counties skews much of the data and it's difficult to analyze the other counties. Instead, by loading in a population dataset of each county in Nebraska we can track the number of traffic stops per 1000 people. Population isn't in the traffic database, so I added 2022 Census estimates in R
+
+## Visuals
+```{r}
+#| label: fig-ne-maps
+#| layout-ncol: 2
+#| fig-width: 7
+#| fig-height: 4
+#| fig-cap:
+#|   - "Total traffic stops"
+#|   - "Traffic stops per 1000"
+library(tidyverse)
+library(maps)
+
+#load in the map of nebraska
+ne_map <- map_data("county", "nebraska")
+
+#load in the population of each county in Nebraska
+ne_pop <- usmap::countypop |>
+  filter(abbr == "NE") |>
+  mutate(county = tolower(str_remove(county, " County"))) |>
+  select(county, population = pop_2022)
+
+# Join the datasets to find stops per 1000 people
+ne_joined <- ne_map |>
+  left_join(Nebraska_stops_by_county, by = c("subregion" = "county")) |>
+  left_join(ne_pop, by = c("subregion" = "county")) |>
+  mutate(stops_per_1000 = num_stops / population * 1000)
+
+#Map 1: total stops
+ne_joined |>
+  ggplot(aes(x = long, y = lat, group = group, fill = num_stops)) +
+  geom_polygon(color = "white", linewidth = 0.2) +
+  coord_quickmap() +
+  scale_fill_viridis_c(labels = scales::comma, na.value = "gray85") +
+  labs(
+    title = "Total traffic stops by Nebraska county from 2002-2016",
+    fill = "Number of stops"
+  ) +
+  theme_void()
+
+#Map 2: stops per resident
+ne_joined |>
+  ggplot(aes(x = long, y = lat, group = group, fill = stops_per_1000)) +
+  geom_polygon(color = "white", linewidth = 0.2) +
+  coord_quickmap() +
+  scale_fill_viridis_c(na.value = "gray85") +
+  labs(
+    title = "Traffic stops per 1000 people by Nebraska county from 2002-2016",
+    fill = "Stops per 1000"
+  ) +
+  theme_void()
+
+```
+
+From figure 2, we can see a large variation in colors and an immediate shift where the three largest counties in terms of population do not dominate the heat map. Instead there's a clear outlier with a yellow shade. This county is Wheeler County with a population of around 700-800 people. But how could this tiny county have so many traffic stops compared to its population? I thought the most likely case is because Wheeler County is located along US Highway 281, meaning most of the traffic stops were from travelers rather than residents. 
+
+## Highway effect on Wheeler County
+To see if there really is an effect of being located on a highway increasing the amount of traffic stops I mapped this data on Nebraska's counties with major US highways.
+
+```{r}
+library(sf)
+library(tigris)
+
+# Download Nebraska roads, keep only interstates (I) and U.S. highways (U)
+ne_roads <- primary_secondary_roads(state = "NE", year = 2016, progress_bar = FALSE) |>
+  filter(RTTYP %in% c("I", "U"))
+
+ggplot() +
+  geom_polygon(data = ne_joined,
+               aes(x = long, y = lat, group = group, fill = stops_per_1000),
+               color = "white", linewidth = 0.2) +
+  geom_sf(data = ne_roads, aes(color = RTTYP), linewidth = 0.6) +
+  scale_fill_viridis_c(labels = scales::comma, na.value = "gray85") +
+  scale_color_manual(values = c(I = "red", U = "black"),
+                     labels = c(I = "Interstate", U = "U.S. highway")) +
+  labs(
+    title = "Traffic stops per 1,000 people with major highways in Nebraska, 2002-2016",
+    fill = "Stops per 1,000 people",
+    color = "Road type"
+  ) +
+  guides(fill = guide_colorbar(barwidth = 15)) +
+  theme_void() +
+  theme(legend.position = "bottom")
+```
+
+Overlaying the highway network shows no clear pattern, since U.S. highways run through nearly every county and counties along I-80 are not consistently higher. Additionally, many counties of similar size to Wheeler have far fewer stops per 1,000 people, despite also being located on highways. Because most highway enforcement is done by the State Patrol, whose stops are excluded (they have no county recorded), this map reflects only local police and sheriffs. One possible explanation, then, is that the Wheeler County sheriff's office patrols US-281 more heavily than other agencies in similarly small counties. However, the data does not record where within a county each stop occurred, so this cannot be confirmed.
+
+## Nebraska Compared to Washington and Vermont
+Next I want to compare Nebraska with other states based on the demographics of who is getting pulled over and whether a search is conducted. I will compare Nebraska with states in other regions and see whether there are any regional differences. I chose Vermont and Washington as my two. First we will need to pull in the data for the SQL tables from each state as well as combine them using UNION ALL. For each state we will count the number of stops as well as find the average rate at which each stop resulted in a search. We will also filter for only vehicle stops, whether seach conducted is not null, and if the subject race is within "white", "black", "hispanic", "asian/pacific islander" as some entries included other or NA which would be hard to analyze based on race. Finally we will group by the race in order to get the average search rate and number of stops for each race. 
+```{sql}
+--| connection: con_traffic
+--| max.print: -1
+--| output.var: "search_by_race"
+SELECT "Nebraska" as state,
+subject_race,
+COUNT(*) AS num_stops,
+AVG(search_conducted) as search_rate
+FROM ne_statewide_2020_04_01
+WHERE type = "vehicular" AND search_conducted IS NOT NULL
+AND subject_race IN ("white", "black", "hispanic", "asian/pacific islander")
+GROUP BY subject_race
+
+
+UNION ALL
+
+SELECT "Washington" as state,
+subject_race,
+COUNT(*) as num_stops,
+AVG(search_conducted)
+FROM wa_statewide_2020_04_01
+WHERE type = "vehicular" AND search_conducted IS NOT NULL
+AND subject_race IN ("white", "black", "hispanic", "asian/pacific islander")
+GROUP BY subject_race
+
+UNION ALL
+SELECT "Vermont" as state,
+subject_race,
+COUNT(*) as num_stops,
+AVG(search_conducted) as search_rate
+FROM vt_statewide_2020_04_01
+WHERE type = "vehicular" AND search_conducted IS NOT NULL
+AND subject_race IN ("white", "black", "hispanic", "asian/pacific islander")
+GROUP BY subject_race;
+```
+
+```{r}
+search_by_race
+
+search_by_race |>
+  #reorder graph
+  mutate(subject_race = factor(subject_race, levels = c("white", "black", "hispanic", "asian/pacific islander"))) |>
+  ggplot(aes(x = subject_race, y = search_rate, fill = state)) +
+  #draws bars
+  geom_col(position = "dodge") +
+  #make it percent
+  scale_y_continuous(labels = scales::percent) +
+  labs(
+    title = "Share of traffic stops by driver race in which a search was conducted",
+    x = "Driver race",
+    y = "Search rate (% of stops)",
+    fill = "State"
+  ) +
+  theme_minimal()
+```
+
+In all three states, Black and Hispanic drivers were searched more often than white drivers. In Nebraska and Washington, Black drivers were searched about twice as often as white drivers, and Hispanic drivers 1.6–2.4 times as often. Vermont showed the largest gaps as they searched white drivers least often on about 1% of stops, while black drivers were searched at nearly a five times higher rate at 4.7%. Vermont has much fewer stops in general, so the rates are less precise. Additionally in all three states, asian/pacific islander were searches the least.
+
+## Conclusion
+In this project, I used SQL to query three tables: Nebraska, Washington and Vermont. Mapping Nebraska's stops by county showed that raw counts mostly reflect population, while per-capita rates revealed Wheeler County as an outlier that highway location alone does not explain. Comparing the three states, Black and Hispanic drivers were searched more often than white drivers everywhere, with the largest gap in Vermont.
+
+
+## Citations
+
+Pierson, Emma, Camelia Simoiu, Jan Overgoor, et al. 2020. "A Large-Scale Analysis of Racial Disparities in Police Stops Across the United States." *Nature Human Behaviour*, 1–10.
+
+Stanford Open Policing Project: <https://openpolicing.stanford.edu/>
+
+County population: 2022 U.S. Census Bureau estimates, via the `usmap` R package. Highway data: U.S. Census TIGER/Line files, via the `tigris` R package.
