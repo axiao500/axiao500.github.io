@@ -120,7 +120,7 @@ ne_joined |>
 From figure 2, we can see a large variation in colors and an immediate shift where the three largest counties in terms of population do not dominate the heat map. Instead there's a clear outlier with a yellow shade. This county is Wheeler County with a population of around 700-800 people. But how could this tiny county have so many traffic stops compared to its population? I thought the most likely case is because Wheeler County is located along US Highway 281, meaning most of the traffic stops were from travelers rather than residents. 
 
 ## Highway effect on Wheeler County
-To see if there really is an effect of being located on a highway increasing the amount of traffic stops I mapped this data on Nebraska's counties with major US highways.
+To see if there is an effect on the amount of traffic stops if the county is located on a highway, I mapped this data on Nebraskan counties with major US highways.
 
 ```{r}
 library(sf)
