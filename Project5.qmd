@@ -50,7 +50,7 @@ ORDER BY num_stops DESC;
 ```
 
 
-There is a large amount of stops in which the county name was not entered, here we can see that the majority of these cases came from the Nebraska State Agency. This is likely because the Nebraska State Agency is not tied to a specific county and and is patrolling the highways.
+There is a large amount of stops in which the county name was not entered, here we can see that the majority of these cases came from the Nebraska State Agency. This is likely because the Nebraska State Agency is not tied to a specific county and is patrolling the highways.
 ```{sql}
 --| connection: con_traffic
 --| max.print: -1
