@@ -10,8 +10,8 @@ format:
     html:
         fontsize: 1.3em
         code-fold: true
-        fig-width: 8
-        fig-height: 5
+        fig-width: 12
+        fig-height: 7
         code-summary: "Show code"
 ---
 ## Introduction
