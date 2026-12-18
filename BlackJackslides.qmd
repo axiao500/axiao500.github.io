@@ -34,7 +34,7 @@ strategy <- readRDS("blackjack_results.rds")
 
 ## Simulating Blackjack
 
-Every hand is a repeated action of hit or stand?
+Every hand is a repeated action of hit or stand
 
 . . .
 
