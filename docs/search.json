@@ -21,25 +21,25 @@
     "text": "Sources\nData source: Data Science Learning Community (2024). Tidy Tuesday: A weekly social data project. Pixar films dataset, week of March 11, 2025, curated by Jon Harmon. https://github.com/rfordatascience/tidytuesday/tree/main/data/2025/2025-03-11\nOriginal source: Leung, E. (2026). pixarfilms: Pixar Films and Achievements. R package version 0.2.1. Data mostly from Wikipedia’s list of Pixar films. https://github.com/erictleung/pixarfilms"
   },
   {
-    "objectID": "BlackJackslides.html#what-is-blackjack",
-    "href": "BlackJackslides.html#what-is-blackjack",
+    "objectID": "BlackJackslides.html#blackjack-basics",
+    "href": "BlackJackslides.html#blackjack-basics",
     "title": "Hit or Stand?",
-    "section": "What is Blackjack",
-    "text": "What is Blackjack\n\nTotal closer to 21 than the dealer without going over\nReceive two cards and see one of the dealer’s\nAfter being dealt cards, you choose whether to hit or stand\nFace cards count as 10 and an Ace counts as 1 or 11"
+    "section": "Blackjack Basics",
+    "text": "Blackjack Basics\n\nTotal closer to 21 than the dealer without going over\nReceive two cards and see one of the dealer’s\nAfter being dealt cards, you choose whether to hit or stand\nFace cards count as 10 and an Ace counts as 1 or 11"
   },
   {
     "objectID": "BlackJackslides.html#simulating-blackjack",
     "href": "BlackJackslides.html#simulating-blackjack",
     "title": "Hit or Stand?",
     "section": "Simulating Blackjack",
-    "text": "Simulating Blackjack\nEvery hand is a repeated action of hit or stand?\n\nDeciding the best decision at the table is daunting, and working out the math by hand is extremely tedious.\n\n\nSimulating this repeated action allows us skips the tedious math."
+    "text": "Simulating Blackjack\nEvery hand is a repeated action of hit or stand?\n\nDeciding the best decision at the table is daunting, and working out the math by hand is extremely tedious.\n\n\nBy simulating this repeated action, it allows us skips the tedious math."
   },
   {
     "objectID": "BlackJackslides.html#simulation-set-up",
     "href": "BlackJackslides.html#simulation-set-up",
     "title": "Hit or Stand?",
     "section": "Simulation Set Up",
-    "text": "Simulation Set Up\n\n\nAssumptions\n\nCards are replenished\ndealer hits until their total is at least 17\nWhen a player hits they keep drawing until their total is 11 or less\n\n\nSimulation\n\nBuilt functions to play a hand of Blackjack\nMapped the functions on every possible hand\nScored each hand: win = +1, tie = 0, loss = -1\nThe highest average indicates the best move"
+    "text": "Simulation Set Up\n\n\nAssumptions\n\nCards are replenished\nDealer hits until their total is at least 17\nWhen a player hits they keep drawing until their total is at least 12 or more\n\n\nSimulation\n\nBuilt functions to play a hand of Blackjack\nMapped the functions on every possible hand and decision\nScored each hand: win = +1, tie = 0, loss = -1\nThe highest average indicates the best move"
   },
   {
     "objectID": "BlackJackslides.html#results",

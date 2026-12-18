@@ -2,7 +2,7 @@ project:
   type: website
   output-dir: docs
   resources:
-    - resume.pdf
+    - AndyXiao-Resume.pdf
 
 website:
   title: "Andy Xiao"
@@ -26,7 +26,7 @@ website:
           text: Traffic Stops in Nebraska
       - href: BlackJackslides.qmd
         text: Blackjack Presentation
-      - href: resume.pdf
+      - href: AndyXiao-Resume.pdf
         text: Resume
 
 
