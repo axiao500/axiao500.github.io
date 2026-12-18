@@ -6,7 +6,7 @@ execute:
   message: false
   warning: false
 author: Andy Xiao
-format: 
+format:
     html:
         code-fold: true
         fig-width: 15
@@ -22,7 +22,7 @@ This simulation makes a few simplifying assumptions:
 
 - Cards are drawn from a replenishing deck, so every card is equally likely on every draw
 - The dealer hits until their total is at least 17
-- A hit adds only one card, then the player stands”
+- When the player hits, they keep drawing cards while their total is 11 or less (since another card can't bust them), then stand once they reach 12 or more
 - Doubling down and splitting are not included
 
 
@@ -73,12 +73,17 @@ outcome <- function(player, dealer){
 }
 ```
 
-Now that we've developed the basic mechanisms of getting value of hands and outcomes we need to create a function that plays one hand. The play_hand() function takes the player’s two cards, the dealer’s face-up card, and the player’s action. If the action is hit, another random card is added to the player's cards, and then the dealer plays their hidden cards and outcome determines the result of the game. 
+Now that we've developed the basic mechanisms of getting value of hands and outcomes we need to create a function that plays one hand. The play_hand() function takes the player’s two cards, the dealer’s face-up card, and the player’s action. If the action is hit, another random card is added to the player's cards. A player whose total is 11 or less can never bust on the next card, so they keep drawing until their total reaches at least 12. Without this rule, a hand like 2-2 would be forced to stop after one card on a weak total like 10, which makes hitting look worse than it really is. After the player finishes, the dealer plays their hidden cards and outcome determines the result of the game.
 ```{r}
 play_hand <- function(p_card1, p_card2, dealer_card, action) {
     player_cards <- c(p_card1, p_card2)
     if (action == "hit"){
+        #first hit
         player_cards <- c(player_cards, sample(cards, 1))
+        #keep hitting while another card can't bust the player
+        while (hand_value(player_cards) <= 11){
+            player_cards <- c(player_cards, sample(cards, 1))
+        }
     }
     outcome(hand_value(player_cards), dealer(dealer_card))
 }
@@ -105,35 +110,86 @@ hands <- expand_grid(
 ## Simulation and Visualization
 To find the best decision from this simulation we are able to create a dataframe which summarizes the average result of each combination to find the best decision. The function pivot_wider() turns each hit or stand row into a single row with its expected value. Next we can add a column best which chooses the higher expected value of each decision. The expected value is the average result per hand, which can be read as the average amount won or lost per $1 bet.
 
-We can vizualize the highest expected value decision by creating a heatmap given a player's starting hand and what the dealer is showing. We use factor commands to have a 1-1 at the top of the y-axis and making the dealer's card a factor variable to prevent decimal numbers and show each number. The function geom_tile() creates a heatmap.
+We can visualize the highest expected value decision by creating a heatmap given a player's starting total and what the dealer is showing.
+
 ```{r}
+#| fig-alt: "Heatmap of the best move"
 strategy <- hands |>
   group_by(card1, card2, dealer_card, action) |>
   summarize(ev = mean(result), .groups = "drop") |>
   pivot_wider(names_from = action, values_from = ev) |>
-  mutate(
-    best = if_else(hit > stand, "Hit", "Stand")
-  )
+  mutate(best = if_else(hit > stand, "Hit", "Stand"))
 
-strategy |>
+saveRDS(strategy, "blackjack_results.rds")
+
+by_total <- strategy |>
   mutate(
-    hand = str_c(card1, "-", card2),
-    hand = fct_rev(fct_inorder(hand)),
-    dealer_card = factor(dealer_card)
+    # seperate if theres an Ace
+    total = card1 + card2 + if_else(card1 == 1, 10, 0),
+    type = if_else(card1 == 1, "Soft", "Hard")
   ) |>
+  # Average the hands that share the same total
+  group_by(type, total, dealer_card) |>
+  summarize(hit = mean(hit), stand = mean(stand), .groups = "drop") |>
+  mutate(
+    best = if_else(hit > stand, "Hit", "Stand"),
+    hand = str_c(type, " ", total),
+    dealer_card = factor(dealer_card, labels = c("A", 2:10))
+  ) |>
+  arrange(type, total) |>
+  mutate(hand = fct_rev(fct_inorder(hand)))
+
+by_total |>
   ggplot(aes(x = dealer_card, y = hand, fill = best)) +
   geom_tile(color = "white") +
   labs(
-    title = "Best Decision for Every Starting Hand in Blackjack",
+    title = "Best move by hand total",
     x = "Dealer's face-up card",
-    y = "Player's starting hand",
-    fill = "Best action"
+    y = "Player hand total",
+    fill = "Best move"
   ) +
-  theme_minimal(base_size = 25)
+  theme_minimal(base_size = 14)
+```
+
+
+This heatmap works as a simple cheat sheet, but it only shows which decision is better, not by how much. Some decisions are clear, while others are close calls where hitting and standing have nearly the same expected value. By using plotly, we can hover over each tile to see the expected value of hitting and standing with difference between them.
+
+```{r}
+#| fig-width: 15
+#| fig-height: 15
+library(plotly)
+
+p <- by_total |>
+  ggplot(aes(
+    x = dealer_card, y = hand, fill = best,
+    # Hover label, shows when you point at a tile
+    text = paste0(
+      hand, " vs. dealer ", dealer_card,
+      "<br>Avg. if hit: ", round(hit, 2),
+      "<br>Avg. if stand: ", round(stand, 2),
+      "<br>Difference: ", round(abs(hit - stand), 2)
+    )
+  )) +
+  geom_tile(color = "white") +
+  labs(
+    title = "Best move by hand total (hover for averages)",
+    x = "Dealer's face-up card",
+    y = "Player hand total",
+    fill = "Best move"
+  ) +
+  theme_minimal(base_size = 12)
+
+ggplotly(p, tooltip = "text")
 
 ```
 
 ## Results & Conclusion
-In this project, I created a simulation to find the best decision (hit or stand) for every starting hand in blackjack. By simulating each starting hand 1,000 times, I was able to compare the expected values for stand or hit and find the best decision. Calculating the highest expected value by hand would have been very difficult and tedious, because the dealer’s final total depends on random draws and Aces can count as 1 or 11. By simulating the results, it allowed us to skip the tedious math by simply finding the average values. 
+In this project, I created a simulation to find the best decision (hit or stand) for every starting hand in blackjack. By simulating each starting hand 1,000 times, I was able to compare the expected values for stand or hit and find the best decision. Calculating the highest expected value by hand would have been very difficult and tedious, because the dealer’s final total depends on random draws and Aces can count as 1 or 11. By simulating the results, it allowed us to skip the tedious math by simply finding the average values.
 
-From this simulation, beginner Blackjack players can grasp a basic understanding of the best decision they should make based on the factors. This simulation has its drawbacks though, in many Blackjack games players can also double and split which is not factored in this simulation. Additionally, this simulation only hits 1 time and then stands which means it fails to fully cover actual games which may have multiple hits. Despite these drawbacks, the heatmap visual provides a simple relatively reliable cheatsheet of what the player's first action should be. This heatmap shows a higher concentration of stands when the dealer shows cards that frequently go over 21 commonly referred to as bust cards (2-6). Additionally, the visualization suggests to hit when the player’s total is 11 or less as there’s no risk of going over 21, and it suggests standing when the when the player’s total is 17 or above. One inaccuracy however, is when the player's cards are small such as 2-2 or 3-3 the simulation suggests to stand, this decision is unadvisable. This inaccuracy is likely because the simulation is only factoring one hit.
+From this simulation, beginner Blackjack players can grasp a basic understanding of the best decision they should make based on the factors. The heatmap shows a higher concentration of stands when the dealer shows cards that frequently go over 21, commonly referred to as bust cards (2-6). Additionally, the visualization suggests to hit when the player’s total is 11 or less as there’s no risk of going over 21, and it suggests standing when the player’s total is 17 or above. These results are similar to what others have found. They closely match blackjack basic strategy, first worked out by Baldwin, Cantey, Maisel, and McDermott (1956): always hit on 11 or less, always stand on 17 or more, and with 13 to 16 stand only when the dealer shows 2 through 6 (with 12, only against 4 through 6). The few differences, such as a hard 12 against a 3 or 4 or a hard 13 against a 2, are close calls where the expected values of hitting and standing are so similar that 1,000 simulated hands are not enough to separate them.
+
+This simulation still has its drawbacks. In many Blackjack games players can also double and split, which is not factored in this simulation. Additionally, once the player reaches 12 or more they always stand, while a real player might hit again. Despite these drawbacks, the heatmap visual provides a simple, relatively reliable cheatsheet of what the player's first action should be.
+
+## References
+
+Baldwin, R. R., Cantey, W. E., Maisel, H., & McDermott, J. P. (1956). The optimum strategy in blackjack. Journal of the American Statistical Association, 51(275).

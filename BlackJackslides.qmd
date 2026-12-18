@@ -1,0 +1,141 @@
+---
+title: "Hit or Stand?"
+subtitle: "Using simulations to build a blackjack guide"
+author: "Andy Xiao"
+format:
+  revealjs:
+    scrollable: true
+    slide-number: true
+    embed-resources: true
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: setup
+library(tidyverse)
+strategy <- readRDS("blackjack_results.rds")
+```
+
+
+## What is Blackjack
+
+- Total closer to 21 than the dealer without going over
+
+- Receive two cards and see one of the dealer's
+
+- After being dealt cards, you choose whether to hit or stand
+
+- Face cards count as 10 and an Ace counts as 1 or 11
+![](BlackJack.webp){fig-alt="Overhead view of a blackjack table with cards and chips"}
+
+
+## Simulating Blackjack
+
+Every hand is a repeated action of hit or stand?
+
+. . .
+
+Deciding the best decision at the table is daunting, and working out the math by hand is extremely tedious.
+
+. . .
+
+Simulating this repeated action allows us skips the tedious math.
+
+
+<!-- 550 permunations of starting hands -->
+
+
+
+## Simulation Set Up
+
+:::: {.columns}
+::: {.column width="50%"}
+Assumptions
+
+- Cards are replenished
+- dealer hits until their total is at least 17
+- When a player hits they keep drawing until their total is 11 or less
+:::
+
+::: {.column width="50%"}
+Simulation
+
+- Built functions to play a hand of Blackjack
+- Mapped the functions on every possible hand
+- Scored each hand: win = +1, tie = 0, loss = -1
+- The highest average indicates the best move
+:::
+::::
+
+
+## Results
+
+```{r}
+by_total <- strategy |>
+  mutate(
+    # Hand total: an Ace (1) counts as 11 in a two-card hand
+    total = card1 + card2 + if_else(card1 == 1, 10, 0),
+    type = if_else(card1 == 1, "Soft", "Hard")
+  ) |>
+  # Average the hands that share the same total
+  group_by(type, total, dealer_card) |>
+  summarize(hit = mean(hit), stand = mean(stand), .groups = "drop") |>
+  mutate(
+    best = if_else(hit > stand, "Hit", "Stand"),
+    hand = str_c(type, " ", total),
+    dealer_card = factor(dealer_card, labels = c("A", 2:10))
+  ) |>
+  arrange(type, total) |>
+  mutate(hand = fct_rev(fct_inorder(hand)))
+
+by_total |>
+  ggplot(aes(x = dealer_card, y = hand, fill = best)) +
+  geom_tile(color = "white") +
+  labs(
+    title = "Best move by hand total",
+    x = "Dealer's face-up card",
+    y = "Player hand total",
+    fill = "Best move"
+  ) +
+  theme_minimal(base_size = 14)
+```
+
+
+## Using Plotly
+
+```{r}
+#| fig-width: 10
+#| fig-height: 30
+library(plotly)
+
+p <- by_total |>
+  ggplot(aes(
+    x = dealer_card, y = hand, fill = best,
+    ## hoover tool tip to show expect EVs
+    text = paste0(
+      hand, " vs. dealer ", dealer_card,
+      "<br>Avg. if hit: ", round(hit, 2),
+      "<br>Avg. if stand: ", round(stand, 2),
+      "<br>Difference: ", round(abs(hit - stand), 2)
+    )
+  )) +
+  geom_tile(color = "white") +
+  labs(
+    title = "Best move by hand total (hover for averages)",
+    x = "Dealer's face-up card",
+    y = "Player hand total",
+    fill = "Best move"
+  ) +
+  theme_minimal(base_size = 12)
+
+ggplotly(p, tooltip = "text", height = 600)
+```
+
+
+## Questions?
+
+
+[Full project](https://axiao500.github.io/Project3.html)

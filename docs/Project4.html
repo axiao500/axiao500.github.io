@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -40,18 +40,19 @@ ul.task-list li input[type="checkbox"] {
 <meta name="quarto:offset" content="./">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-b85bc7c33db8c58e0ec93c3465666fed.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-243e58908635317d0c7667b0bf6bc13e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-16b678f2480df3dd0341c01aa067a320.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-243e58908635317d0c7667b0bf6bc13e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-ac7dd1ccbae0a739d8b1f729b1764002.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-097d48daf8108ff1e57ca88ba103fc77.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-ac7dd1ccbae0a739d8b1f729b1764002.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -84,7 +85,7 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="styles.css">
 </head>
 
-<body class="nav-fixed quarto-dark"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-fixed quarto-dark"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -107,6 +108,7 @@ ul.task-list li input[type="checkbox"] {
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -136,13 +138,19 @@ ul.task-list li input[type="checkbox"] {
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -234,6 +242,7 @@ ul.task-list li input[type="checkbox"] {
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -248,15 +257,14 @@ ul.task-list li input[type="checkbox"] {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">Data Science: Andy Xiao</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -296,11 +304,16 @@ ul.task-list li input[type="checkbox"] {
   </li>  
     </ul>
   </li>
+  <li class="nav-item">
+    <a class="nav-link" href="./BlackJackslides.html"> 
+<span class="menu-text">Blackjack Presentation</span></a>
+  </li>  
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -309,7 +322,7 @@ ul.task-list li input[type="checkbox"] {
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
@@ -324,7 +337,7 @@ ul.task-list li input[type="checkbox"] {
 </nav>
     </div>
 <!-- main -->
-<main class="content column-page-left" id="quarto-document-content">
+<main class="content column-page-left" id="quarto-document-content" tabindex="-1">
 
 
 <header id="title-block-header" class="quarto-title-block default">
@@ -365,11 +378,11 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <section id="background" class="level2">
 <h2 class="anchored" data-anchor-id="background">Background</h2>
-<p>23andMe is a genetic testing company where customers can mail in a saliva sample and receive reports about their ancestry and health traits. The company grew popular over the years and built a very large genetic database from around 13 million customers by 2025 (Grantham-Philips &amp; The Associated Press, 2025). Alongside ancestry and health reports, 23andMe also used this database to power an algorithm that compares each customer’s DNA with others in the database to match people with likely family members. In March 2025, 23andMe filed for bankruptcy and sold its customers’ genetic data and samples to TTAM Research Institute for $305 million (Ruwitch, 2025). The sale caused major controversy, and 27 states and the District of Columbia sued to block the transaction, arguing that customers’ genetic data should not be sold without their consent (Grantham-Philips &amp; The Associated Press, 2025). This transaction raised the question of whether consent can carry over when a company and its data are sold to someone else.</p>
+<p>23andMe is a genetic testing company where customers can mail in a saliva sample and receive reports about their ancestry and health traits. The company grew popular over the years and built a very large genetic database from around 13 million customers by 2025 (Grantham-Philips &amp; The Associated Press, 2025). Alongside ancestry and health reports, 23andMe also used this database to power an algorithm that compares each customer’s DNA with others in the database to match people with likely family members. In March 2025, 23andMe filed for bankruptcy, and its assets, including customers’ genetic data and samples, were sold for $305 million to TTAM Research Institute, a nonprofit led by 23andMe’s cofounder and former CEO, Anne Wojcicki (Ruwitch, 2025). In other words, the founder bought back her own company, and TTAM continues to run 23andMe’s DNA testing and research operations (Grantham-Philips &amp; The Associated Press, 2025). The sale caused major controversy, and 27 states and the District of Columbia sued to block the transaction, arguing that customers’ genetic data should not be sold without their consent (Grantham-Philips &amp; The Associated Press, 2025). This transaction raised the question of whether consent can carry over when a company and its data change owners, even when the new owner is the company’s own founder.</p>
 </section>
 <section id="consent" class="level2">
 <h2 class="anchored" data-anchor-id="consent">Consent</h2>
-<p>The consent structure for recruiting participants was based on informed consent. Informed consent is when people understand how their data will be used and voluntarily agree to share it. When customers purchased a kit, they agreed to give their DNA to 23andMe in exchange for ancestry and health reports, and they could separately opt in to research participation (23andMe, 2026). Customers were aware of these uses of their data, but they never consented to their data one day being sold to another company. For the transaction itself, informed consent was not obtained. Before the sale closed, customers in the database were emailed and told they could delete their data or opt out of research (Grantham-Philips &amp; The Associated Press, 2025). However, although participants were given an option, the sale went ahead regardless, and customers had to take action themselves to delete their information rather than being asked to agree. 27 states and the District of Columbia sued to block the transaction, arguing that customers’ data was being sold without their consent, stating that the email gave customers notice of the sale, but not a real chance to consent to it. This case shows that informed consent for unforeseen applications is not possible, as customers who mailed in a sample for ancestry reports could not have predicted their data would be sold.</p>
+<p>The consent structure for recruiting participants was based on informed consent. Informed consent is when people understand how their data will be used and voluntarily agree to share it. When customers purchased a kit, they agreed to give their DNA to 23andMe in exchange for ancestry and health reports, and they could separately opt in to research participation (23andMe, 2026). Customers were aware of these uses of their data, but they never consented to their data one day being sold to another company. For the transaction itself, informed consent was not obtained. Before the sale closed, customers in the database were emailed and told they could delete their data or opt out of research (Grantham-Philips &amp; The Associated Press, 2025). However, although participants were given an option, the sale went ahead regardless, and customers had to take action themselves to delete their information rather than being asked to agree. 27 states and the District of Columbia sued to block the transaction, arguing that customers’ data was being sold without their consent, stating that the email gave customers notice of the sale, but not a real chance to consent to it. This case shows that informed consent for unforeseen applications is not possible, as customers who mailed in a sample for ancestry reports could not have predicted their data would be sold. At the same time, the data did not really change hands to an outside company. TTAM is led by 23andMe’s own founder, continues the same services, and follows the same privacy policy. The legal owner of the data changed, but the people in charge and the purpose of the data largely stayed the same, which makes the lack of consent less serious than if the data had gone to an unrelated buyer.</p>
 </section>
 <section id="permission" class="level2">
 <h2 class="anchored" data-anchor-id="permission">Permission</h2>
@@ -381,19 +394,19 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="is-the-data-being-used-in-unintended-ways-from-the-original-study" class="level2">
 <h2 class="anchored" data-anchor-id="is-the-data-being-used-in-unintended-ways-from-the-original-study">Is the data being used in unintended ways from the original study?</h2>
-<p>When customers sent their DNA to 23andMe, they expected it to be used to produce ancestry reports and health reports. They did not expect their data to be sold as a financial asset. TTAM, a nonprofit research institute, agreed to follow 23andMe’s privacy policies, which means it will not voluntarily share the data with employers or insurers and will only give data to law enforcement with a warrant or court order (23andMe, 2026). Although these policies currently protect customer data, privacy policies can be changed. Overall, the data was used in an unintended way, as customers shared their data to get information about themselves, but this data ended up being sold.</p>
+<p>When customers sent their DNA to 23andMe, they expected it to be used to produce ancestry reports and health reports. They did not expect the company itself to be sold in bankruptcy. However, the buyer, TTAM, is led by 23andMe’s founder and continues to offer the same testing and research services under 23andMe’s privacy policies, which means it will not voluntarily share the data with employers or insurers and will only give data to law enforcement with a warrant or court order (23andMe, 2026). So far, the data has not been used for anything beyond what customers originally expected. The main risk is in the future: privacy policies can be changed, and the sale showed that genetic data can be treated as an asset that is sold when a company runs into financial trouble.</p>
 </section>
 <section id="who-benefits-and-who-is-neglected-what-were-the-ethical-violations-in-interest-of" class="level2">
 <h2 class="anchored" data-anchor-id="who-benefits-and-who-is-neglected-what-were-the-ethical-violations-in-interest-of">Who benefits and who is neglected? What were the ethical violations in interest of?</h2>
-<p>23andMe’s sale of its genetic data to TTAM set a precedent for treating genetic data as a financial asset. The beneficiaries of this deal were 23andMe, which was able to raise $305 million to repay the money the company owed, and TTAM, which gained one of the largest genetic databases in the world. The deal also benefits TTAM’s researchers, as the data is kept for genetic research. However, this deal neglects 23andMe’s customers, as their DNA was sold without them being asked to agree, with only an option to opt out. More importantly, the sale also harms customers’ family members, whose genetic information could be exposed even though they never purchased a testing kit or gave consent. This case’s ethical violations were mainly in the interest of profit, as 23andMe was able to sell its customers’ data to pay off its debts.</p>
+<p>23andMe’s bankruptcy sale showed that genetic data can be treated as a financial asset, since other companies, such as Regeneron, also bid for it (Grantham-Philips &amp; The Associated Press, 2025). The beneficiaries of this deal were 23andMe, which was able to raise $305 million to repay the money the company owed, and Anne Wojcicki, whose nonprofit TTAM regained control of the company and one of the largest genetic databases in the world. The deal also benefits TTAM’s researchers, as the data is kept for genetic research. However, this deal neglects 23andMe’s customers, as their DNA was sold without them being asked to agree, with only an option to opt out. More importantly, the sale also harms customers’ family members, whose genetic information could be exposed even though they never purchased a testing kit or gave consent. This case’s ethical violations were mainly in the interest of profit, as 23andMe was able to sell its customers’ data to pay off its debts.</p>
 </section>
 <section id="sources" class="level2">
 <h2 class="anchored" data-anchor-id="sources">Sources</h2>
-<p>23andMe. (2026). Privacy statement (last updated May 19, 2026). https://www.23andme.org/legal/privacy/full-version/</p>
-<p>Grantham-Philips, W., &amp; The Associated Press. (2025, July 1). 23andMe founder Anne Wojcicki just got the greenlight to buy back her company for $305 million after it lost 98% of its previous value. Fortune. https://fortune.com/2025/07/01/23andme-sale-ceo-anne-wojcicki-dna-test-health/</p>
-<p>Office of the Attorney General, State of California. (2026, October 19). Attorney General Bonta secures $6 million settlement in 23andMe litigation [Press release]. https://oag.ca.gov/news/press-releases/attorney-general-bonta-secures-6-million-settlement-23andme-litigation</p>
-<p>Ruwitch, J. (2025, June 30). Judge OKs sale of 23andMe — and its trove of DNA data — to a nonprofit led by its founder. NPR. https://www.npr.org/2025/06/30/nx-s1-5451398/23andme-sale-approved-dna-data</p>
-<p>Williams, K. (2025, May 2). Concern over potential 23andMe data sale highlights weaknesses of state privacy laws. Electronic Privacy Information Center (EPIC). https://epic.org/concern-over-potential-23andme-data-sale-highlights-weaknesses-of-state-privacy-laws/</p>
+<p>23andMe. (2026). Privacy statement (last updated May 19, 2026). <a href="https://www.23andme.org/legal/privacy/full-version/" class="uri">https://www.23andme.org/legal/privacy/full-version/</a></p>
+<p>Grantham-Philips, W., &amp; The Associated Press. (2025, July 1). 23andMe founder Anne Wojcicki just got the greenlight to buy back her company for $305 million after it lost 98% of its previous value. Fortune. <a href="https://fortune.com/2025/07/01/23andme-sale-ceo-anne-wojcicki-dna-test-health/" class="uri">https://fortune.com/2025/07/01/23andme-sale-ceo-anne-wojcicki-dna-test-health/</a></p>
+<p>Office of the Attorney General, State of California. (2026, October 19). Attorney General Bonta secures $6 million settlement in 23andMe litigation [Press release]. <a href="https://oag.ca.gov/news/press-releases/attorney-general-bonta-secures-6-million-settlement-23andme-litigation" class="uri">https://oag.ca.gov/news/press-releases/attorney-general-bonta-secures-6-million-settlement-23andme-litigation</a></p>
+<p>Ruwitch, J. (2025, June 30). Judge OKs sale of 23andMe — and its trove of DNA data — to a nonprofit led by its founder. NPR. <a href="https://www.npr.org/2025/06/30/nx-s1-5451398/23andme-sale-approved-dna-data" class="uri">https://www.npr.org/2025/06/30/nx-s1-5451398/23andme-sale-approved-dna-data</a></p>
+<p>Williams, K. (2025, May 2). Concern over potential 23andMe data sale highlights weaknesses of state privacy laws. Electronic Privacy Information Center (EPIC). <a href="https://epic.org/concern-over-potential-23andme-data-sale-highlights-weaknesses-of-state-privacy-laws/" class="uri">https://epic.org/concern-over-potential-23andme-data-sale-highlights-weaknesses-of-state-privacy-laws/</a></p>
 
 
 </section>
@@ -403,15 +416,50 @@ ul.task-list li input[type="checkbox"] {
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -490,7 +538,8 @@ ul.task-list li input[type="checkbox"] {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -499,8 +548,69 @@ ul.task-list li input[type="checkbox"] {
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -514,6 +624,7 @@ ul.task-list li input[type="checkbox"] {
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -676,44 +787,54 @@ ul.task-list li input[type="checkbox"] {
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -811,6 +932,9 @@ ul.task-list li input[type="checkbox"] {
       }
     }
   });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 

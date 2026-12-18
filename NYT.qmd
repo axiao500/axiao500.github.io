@@ -13,35 +13,37 @@ format:
         code-summary: "Show code"
 ---
 ## Introduction
-This page analyzes about 3,100 New York Times headlines from 1996 to 2006. WE explore two questions: which words dominated the headlines during this decade and how that vocabulary changed over time. The period covers the Clinton impeachment, the 2000 election, 9/11 and the Iraq War, so we would expect the headlines to reflect a shift in the news.
+This page analyzes about 3,100 New York Times headlines from 1996 to 2006. We explore two questions: which words dominated the headlines during this decade and how that vocabulary changed over time. The period covers the Clinton impeachment, the 2000 election, 9/11 and the Iraq War, so we would expect the headlines to reflect a shift in the news.
 First we must load the data and import tidyverse.
 ```{r}
 library(tidyverse)
+library(lubridate)
 library(RTextTools)
 data(NYTimes)
 ```
 
-The data includes 5 columns and 3,104 rows, the columns include:\
-  - Article_ID: Id for each headlines\
-  - Date: Publication date stored as a string in the form "1-Jan-96"\
-  - Title: Headline\
-  - Subject: Summary of story\
-  - Topic.Code: Number for the topic\
+The data includes 5 columns and 3,104 rows, the columns include:
 
-Because Date is stored as text, we first need to extract the year. str_extract() with the regular expression "\\d{2}$" takes the last two digits of each date. Then if_else() turns the two digits into a full year: values of 96 or higher belong to the 1900s, and everything else belongs to the 2000s. Without this step, years like “03” would sort before “96”.
+- Article_ID: Id for each headline
+- Date: Publication date stored as a string in the form "1-Jan-96"
+- Title: Headline
+- Subject: Summary of story
+- Topic.Code: Number for the topic
+
+## Data Cleaning
+Because Date is stored as text, we first need to extract the year. The lubridate function dmy() turns each date string, into a date object, and year() then pulls out the full year.
 ```{r}
 NYT <- NYTimes |>
     mutate(
-    yy = as.numeric(str_extract(Date, "\\d{2}$")),
-    year = if_else(yy >= 96, 1900 + yy, 2000 + yy)
+    year = year(dmy(as.character(Date)))
   )
 ```
-## Data Cleaning
-Before analyzing the headlines, we need to clean the text so that the same word is always counted the same way. For example, some headlines are written in all caps, so “IRAQ” and “Iraq” would be treated as different words if left alone.
-  - str_to_lower() converts every headline to lowercase, which fixes the capitalization problem.
-  - str_remove_all() removes all possesives in order to better match key words with the pattern "'s\\\\b" this removes possessives, The \\b (word boundary) makes sure the “‘s” is only removed when it ends a word.
-  - str_extract_all() takes in all the words, [a-z]+ extracts most basic words with letters in a row, (['.][a-z]+)* extracts words with periods or apostrophes in them as NYT convention denotes United States as U.S.
-  - unnest() puts each word in its own row, so we can count and filter individual words.
+Next, before analyzing the headlines, we need to clean the text so that the same word is always counted the same way. For example, some headlines are written in all caps, so “IRAQ” and “Iraq” would be treated as different words if left alone.
+
+- str_to_lower() converts every headline to lowercase, which fixes the capitalization problem.
+- str_remove_all() removes all possessives in order to better match key words with the pattern `'s\b`. The `\b` (word boundary) makes sure the “'s” is only removed when it ends a word.
+- str_extract_all() takes in all the words: `[a-z]+` extracts most basic words with letters in a row, and `(['.][a-z]+)*` extracts words with periods or apostrophes in them, as NYT convention denotes United States as U.S.
+- unnest() puts each word in its own row, so we can count and filter individual words.
 ```{r}
 nyt_words <- NYT |>
   mutate(
@@ -77,14 +79,14 @@ top_words <- nyt_words_clean |>
 top_words
 ```
 
-Now we can see a more interesting list of the 15 most used words throughout 1996-2006. An interesting oversight that occured is that the word "york: appears 56 times, this obviously is meant to be New York, but the data cleaning split the two words up. 
-We can fix this by implementing a lookaround in our data pipeline to find phrases with the word "new" before a space and "york" after this space, and combine the two into newyork, then the mutate function will turn it back to new york. This ensures we are finding specific instances on New York together rather than a case where york is on its own.
+Now we can see a more interesting list of the 15 most used words throughout 1996-2006. An interesting oversight that occurred is that the word "york" appears 56 times. This obviously is meant to be New York, but the data cleaning split the two words up. 
+We can fix this by searching for the pattern new york and combining it into newyork, so it is kept as one word when the headlines are split apart. Then the mutate function turns it back into new york. This ensures we are finding instances of New York together rather than a case where york is on its own.
 ```{r}
 updated_nyt_words <- NYT |>
   mutate(
     word = Title |>
       str_to_lower() |>
-      str_replace_all("(?<=\\bnew) (?=york\\b)", "") |>
+      str_replace_all("new york", "newyork") |>
       str_remove_all("'s\\b") |>
       str_extract_all("[a-z]+(['.][a-z]+)*")
   ) |>
