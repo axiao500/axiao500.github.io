@@ -107,6 +107,7 @@ top_words
 Next, we can construct a visual to show the most common words used in the NYT headlines.
 fct_reorder() orders the bars so that the most frequent word appears at the top.
 ```{r}
+#| fig-alt: "Bar chart of the 15 most common words in New York Times front-page headlines from 1996 to 2006, led by U.S."
 nyt_words_clean |>
   count(word, sort = TRUE) |>
   slice_max(n, n = 15) |>
@@ -124,6 +125,7 @@ From this visualization, “U.S.” is by far the most common word, appearing ab
 While this visual gives a good depiction into what the common language in headlines during this time period was, it is unable to convey the trends in when each word would appear. 
 Therefore, constructing a visual representing the trend in word usage can be beneficial to gain insight into when these words are actually being used. Here we are taking the 5 most common words and tracking them throughout 1996-2006.
 ```{r}
+#| fig-alt: "Line chart of yearly mentions of the five most common headline words from 1996 to 2006, with spikes for iraq and war in 2003."
 nyt_words_clean |>
   mutate(word = fct_lump_n(word, n = 5)) |>
   filter(word != "Other") |>
@@ -147,5 +149,5 @@ Analyzing the words in these headlines shows a clear shift in what dominated the
 
 One limitation of this analysis is that it only counts how often words appear, not what the headlines say about them. For example, "war" is counted the same way whether a headline is about the Iraq War or a political "war" over a bill. 
 
-- Data: NYTimes dataset from the RTextTools R package: <https://github.com/cran/RTextTools>
-- Original source: New York Times headlines, compiled and hand-labeled by Professor Amber E. Boydstun, University of California, Davis.
+- Data source: Jurka, T. P., Collingwood, L., Boydstun, A. E., Grossman, E., & van Atteveldt, W. (2020). RTextTools: Automatic Text Classification via Supervised Learning. R package version 1.4.3. The NYTimes dataset included in the package is a sample of labeled New York Times headlines. <https://CRAN.R-project.org/package=RTextTools>
+- Original source: Boydstun, A. E. (2013). Making the News: Politics, the Media, and Agenda Setting. University of Chicago Press. Boydstun compiled and hand-coded every New York Times front-page story from 1996 to 2006 as part of this research on news agenda setting. <https://www.maxwell.syr.edu/research/campbell-public-affairs-institute/united-states-policy-agendas-project/datasets-and-codebooks/new-york-times-front-page>

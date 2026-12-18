@@ -75,6 +75,9 @@ Population isn't in the traffic database, so I added 2022 Census estimates in R.
 #| fig-cap:
 #|   - "Total traffic stops"
 #|   - "Traffic stops per 1000"
+#| fig-alt:
+#|   - "Map of total traffic stops by Nebraska county, highest in the counties containing Omaha and Lincoln."
+#|   - "Map of traffic stops per 1,000 people by Nebraska county, highest in Wheeler County."
 library(tidyverse)
 library(maps)
 
@@ -125,6 +128,7 @@ From figure 2, we can see a large variation in colors and an immediate shift whe
 To see if there is an effect on the amount of traffic stops if the county is located on a highway, I mapped this data on Nebraskan counties with major US highways.
 
 ```{r}
+#| fig-alt: "Map of traffic stops per 1,000 people by Nebraska county with interstates and U.S. highways drawn on top."
 library(sf)
 library(tigris)
 
@@ -194,6 +198,7 @@ GROUP BY subject_race;
 ```
 
 ```{r}
+#| fig-alt: "Bar chart of search rates by driver race in Nebraska, Washington, and Vermont. Black and Hispanic drivers are searched more often than white drivers in all three states."
 search_by_race
 
 search_by_race |>
@@ -221,8 +226,10 @@ In this project, I used SQL to query three statewide tables from the state highw
 
 ## Citations
 
-Pierson, Emma, Camelia Simoiu, Jan Overgoor, et al. 2020. "A Large-Scale Analysis of Racial Disparities in Police Stops Across the United States." *Nature Human Behaviour*, 1–10.
+Pierson, E., Simoiu, C., Overgoor, J., Corbett-Davies, S., Jenson, D., Shoemaker, A., Ramachandran, V., Barghouty, P., Phillips, C., Shroff, R., & Goel, S. (2020). A large-scale analysis of racial disparities in police stops across the United States. Nature Human Behaviour, 4(7), 736–745. <https://doi.org/10.1038/s41562-020-0858-1>
 
-Stanford Open Policing Project: <https://openpolicing.stanford.edu/>
+Data source: The Stanford Open Policing Project, which collected and standardized traffic stop records from state and local police agencies through public records requests to study racial disparities in policing. The data were queried from a SQL database compiled from the project's data. <https://openpolicing.stanford.edu/>
 
-County population: 2022 U.S. Census Bureau estimates, via the `usmap` R package. Highway data: U.S. Census TIGER/Line files, via the `tigris` R package.
+County population: U.S. Census Bureau. County population estimates for 2022, Population Estimates Program. <https://www.census.gov/programs-surveys/popest.html>. Accessed through: Di Lorenzo, P. (2024). usmap: US Maps Including Alaska and Hawaii. R package. <https://CRAN.R-project.org/package=usmap>
+
+Highway data: U.S. Census Bureau. (2016). TIGER/Line Shapefiles: Primary and secondary roads, Nebraska. <https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html>. Accessed through: Walker, K. (2016). tigris: An R package to access and work with geographic data from the US Census Bureau. The R Journal, 8(2). <https://journal.r-project.org/archive/2016/RJ-2016-043>

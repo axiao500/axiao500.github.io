@@ -155,6 +155,7 @@ by_total |>
 This heatmap works as a simple cheat sheet, but it only shows which decision is better, not by how much. Some decisions are clear, while others are close calls where hitting and standing have nearly the same expected value. By using plotly, we can hover over each tile to see the expected value of hitting and standing with difference between them.
 
 ```{r}
+#| fig-alt: "Interactive heatmap of the best move for each hand total and dealer card. Hovering shows the average result of hitting and standing."
 #| fig-width: 15
 #| fig-height: 15
 library(plotly)
@@ -192,4 +193,4 @@ This simulation still has its drawbacks. In many Blackjack games players can als
 
 ## References
 
-Baldwin, R. R., Cantey, W. E., Maisel, H., & McDermott, J. P. (1956). The optimum strategy in blackjack. Journal of the American Statistical Association, 51(275).
+Baldwin, R. R., Cantey, W. E., Maisel, H., & McDermott, J. P. (1956). The optimum strategy in blackjack. Journal of the American Statistical Association, 51(275), 429–439. <https://doi.org/10.2307/2281431>

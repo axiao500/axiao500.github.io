@@ -45,6 +45,7 @@ Each row is one Pixar film. The merged data includes these variables:
 
 To see how critics' ratings have changed over time, we can plot each film's Rotten Tomatoes score against its release date.
 ```{r}
+#| fig-alt: "Scatter plot of Pixar films' Rotten Tomatoes scores by release date. Most films score highly, and Cars 2 is a low outlier."
 ggplot(pixar, aes(y = rotten_tomatoes, x = release_date)) + 
     geom_point(size = 3, color = "steelblue") + 
     geom_text(aes(label=film), size = 3, vjust = -1) + 

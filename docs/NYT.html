@@ -411,7 +411,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>Subject: Summary of story</li>
 <li>Topic.Code: Number for the topic</li>
 </ul>
-<p>Because Date is stored as text, we first need to extract the year. The lubridate function dmy() turns each date string, which is written as day-month-year, into a date object, and year() then pulls out the full year. lubridate reads two-digit years like “96” as 1996 and “03” as 2003, so the years sort in the correct order.</p>
+</section>
+<section id="data-cleaning" class="level2">
+<h2 data-anchor-id="data-cleaning">Data Cleaning</h2>
+<p>Because Date is stored as text, we first need to extract the year. The lubridate function dmy() turns each date string, into a date object, and year() then pulls out the full year.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
@@ -421,10 +424,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-</section>
-<section id="data-cleaning" class="level2">
-<h2 data-anchor-id="data-cleaning">Data Cleaning</h2>
-<p>Before analyzing the headlines, we need to clean the text so that the same word is always counted the same way. For example, some headlines are written in all caps, so “IRAQ” and “Iraq” would be treated as different words if left alone.</p>
+<p>Next, before analyzing the headlines, we need to clean the text so that the same word is always counted the same way. For example, some headlines are written in all caps, so “IRAQ” and “Iraq” would be treated as different words if left alone.</p>
 <ul>
 <li>str_to_lower() converts every headline to lowercase, which fixes the capitalization problem.</li>
 <li>str_remove_all() removes all possessives in order to better match key words with the pattern <code>'s\b</code>. The <code>\b</code> (word boundary) makes sure the “’s” is only removed when it ends a word.</li>
@@ -578,7 +578,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="NYT_files/figure-html/unnamed-chunk-7-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="NYT_files/figure-html/unnamed-chunk-7-1.png" class="img-fluid figure-img" alt="Bar chart of the 15 most common words in New York Times front-page headlines from 1996 to 2006, led by U.S." width="672"></p>
 </figure>
 </div>
 </div>
@@ -606,7 +606,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="NYT_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="NYT_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid figure-img" alt="Line chart of yearly mentions of the five most common headline words from 1996 to 2006, with spikes for iraq and war in 2003." width="672"></p>
 </figure>
 </div>
 </div>
@@ -618,8 +618,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Analyzing the words in these headlines shows a clear shift in what dominated the New York Times between 1996 and 2006. In the late 1990s, headlines focused mainly on domestic politics, such the impeachment of Bill Clinton, which caused the spike in “president” in 1998. After 2001, the focus shifted toward 9/11, the Bush administration and the Iraq War, with “Iraq” and “war” peaking in 2003.</p>
 <p>One limitation of this analysis is that it only counts how often words appear, not what the headlines say about them. For example, “war” is counted the same way whether a headline is about the Iraq War or a political “war” over a bill.</p>
 <ul>
-<li>Data: NYTimes dataset from the RTextTools R package: <a href="https://github.com/cran/RTextTools" class="uri">https://github.com/cran/RTextTools</a></li>
-<li>Original source: New York Times headlines, compiled and hand-labeled by Professor Amber E. Boydstun, University of California, Davis.</li>
+<li>Data source: Jurka, T. P., Collingwood, L., Boydstun, A. E., Grossman, E., &amp; van Atteveldt, W. (2020). RTextTools: Automatic Text Classification via Supervised Learning. R package version 1.4.3. The NYTimes dataset included in the package is a sample of labeled New York Times headlines. <a href="https://CRAN.R-project.org/package=RTextTools" class="uri">https://CRAN.R-project.org/package=RTextTools</a></li>
+<li>Original source: Boydstun, A. E. (2013). Making the News: Politics, the Media, and Agenda Setting. University of Chicago Press. Boydstun compiled and hand-coded every New York Times front-page story from 1996 to 2006 as part of this research on news agenda setting. <a href="https://www.maxwell.syr.edu/research/campbell-public-affairs-institute/united-states-policy-agendas-project/datasets-and-codebooks/new-york-times-front-page" class="uri">https://www.maxwell.syr.edu/research/campbell-public-affairs-institute/united-states-policy-agendas-project/datasets-and-codebooks/new-york-times-front-page</a></li>
 </ul>
 
 

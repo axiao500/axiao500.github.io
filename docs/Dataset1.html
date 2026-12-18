@@ -355,9 +355,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+  <ul>
+  <li><a href="#income-inequality" id="toc-income-inequality" class="nav-link active" data-scroll-target="#income-inequality">Income Inequality</a></li>
+  <li><a href="#sources" id="toc-sources" class="nav-link" data-scroll-target="#sources">Sources</a></li>
+  </ul>
+</nav>
+    </div>
 <!-- main -->
-<div class="quarto-about-marquee column-page">
+<div class="quarto-about-marquee column-page-left">
   <div class="about-image-container">
   </div>
   <div class="about-contents">
@@ -370,7 +378,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     Analysis of income inequality from Tidy Tuesday
   </div>
 </div>
-<div class="quarto-title-meta column-page">
+<div class="quarto-title-meta column-page-left">
     <div>
     <div class="quarto-title-meta-heading">Author</div>
     <div class="quarto-title-meta-contents">
@@ -378,9 +386,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           </div>
   </div>
   </div>
-</header> <main class="content column-page" id="quarto-document-content" tabindex="-1">
+</header> <main class="content column-page-left" id="quarto-document-content" tabindex="-1">
 
-<p>In this project I explore how much taxes and government benefits reduce income inequality in different countries. The data comes from Our World in Data, which compiled income inequality measures for many countries from sources such as the Luxembourg Income Study and the OECD. It was shared as a TidyTuesday dataset. To measure inequality, the data uses the Gini coefficient, which measures inequality on a scale from 0 to 1 with high values indicating higher inequality. I want to find which countries reduce inequality the most through taxes and benefits, and how the United States compares.</p>
+
+<section id="income-inequality" class="level2">
+<h2 data-anchor-id="income-inequality">Income Inequality</h2>
+<p>In this project I explore how much taxes and government benefits reduce income inequality in different countries. To measure inequality, the data uses the Gini coefficient, which measures inequality on a scale from 0 to 1 with high values indicating higher inequality. I want to find which countries reduce inequality the most through taxes and benefits, and how the United States compares.</p>
 <p>First, we load the data and look at the first few rows.</p>
 <div class="cell">
 <details class="code-fold">
@@ -458,7 +469,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>gini_mi_eq: Gini coefficient of income before taxes and most government benefits</li>
 <li>gini_dhi_eq: Gini coefficient of income after taxes and most government benefits</li>
 </ul>
-<p>Both Gini measures use equivalized income, which adjusts for costs shared within a household. To see how much taxes and benefits reduce inequality, I calculate the difference between the before-tax and after-tax Gini coefficients. Some country-years are missing one of the two measures, so those rows are removed. Then I find the five countries with the largest average difference.</p>
+<p>Both Gini measures adjusts for costs shared within a household. To see how much taxes and benefits reduce inequality, we can calculate the difference between the before-tax and after-tax Gini coefficients. Some rows are missing one of the two measures, so those rows are removed. These are the five countries with the largest average difference.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
@@ -490,7 +501,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="Dataset1_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="Dataset1_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid figure-img" alt="Line chart of how much taxes and benefits lower the Gini coefficient over time in the five countries with the largest reductions." width="672"></p>
 </figure>
 </div>
 </div>
@@ -512,16 +523,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="Dataset1_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="Dataset1_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid figure-img" alt="Line chart of U.S. income inequality before and after taxes over time, with after-tax inequality consistently lower." width="672"></p>
 </figure>
 </div>
 </div>
 </div>
 <p>Here is the income inequality of the United States before and after tax from 1960-2020. Here we can see a large reduction in the Gini coeffient from pre tax to after tax. This indicates that the United States tax and benefits substantially helps lower income inequality.</p>
+</section>
+<section id="sources" class="level2">
+<h2 data-anchor-id="sources">Sources</h2>
 <p>Data source: Data Science Learning Community (2024). Tidy Tuesday: A weekly social data project. Income inequality before and after taxes dataset, week of August 5, 2025, curated by Jon Harmon. <a href="https://github.com/rfordatascience/tidytuesday/blob/main/data/2025/2025-08-05/readme.md" class="uri">https://github.com/rfordatascience/tidytuesday/blob/main/data/2025/2025-08-05/readme.md</a></p>
 <p>Original source: Hasell, J. (2023). Income inequality before and after taxes: How much do countries redistribute income? Our World in Data. <a href="https://ourworldindata.org/income-inequality-before-and-after-taxes" class="uri">https://ourworldindata.org/income-inequality-before-and-after-taxes</a></p>
 
 
+</section>
 </main> 
   </div>
 </div>

@@ -391,7 +391,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <section id="pixar" class="level2">
 <h2 data-anchor-id="pixar">Pixar</h2>
-<p>In this project I look at how critics have rated Pixar’s films over time, and whether any films stand out from the rest. The data comes from the pixarfilms R package by Eric Leung, which collects information about Pixar films mostly from Wikipedia, and it was shared as a TidyTuesday dataset. In this TidyTuesday dataset, we are given two data sets, pixar_films and public_response. The pixar_films data set outlines every Pixar film with its release date, run time, and film rating. The public_response data set outlines several rating metrics for each of the Pixar films. We can start by merging the two data sets together and looking at the first few rows.</p>
+<p>In this project I look at how critics have rated Pixar’s films over time, and whether any films stand out from the rest. The data comes from the pixarfilms R package by Eric Leung, which collects information about Pixar films mostly from Wikipedia. In this TidyTuesday dataset, we are given two data sets, pixar_films and public_response. The pixar_films dataset lists each Pixar film with its release date, run time, and film rating. The public_response data set outlines several rating metrics for each of the Pixar films. We can start by merging the two data sets together and looking at the first few rows.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
@@ -509,9 +509,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>film: name of the film</li>
 <li>release_date: date the film premiered</li>
 <li>run_time: length of the film in minutes</li>
-<li>film_rating: MPA film rating, such as G or PG</li>
-<li>rotten_tomatoes: Rotten Tomatoes score, out of 100</li>
-<li>metacritic: Metacritic weighted average of reviews, out of 100</li>
+<li>film_rating: rating of film</li>
+<li>rotten_tomatoes: Rotten Tomatoes score</li>
+<li>metacritic: Metacritic reviews, out of 100</li>
 <li>cinema_score: CinemaScore audience grade, from A to F</li>
 <li>critics_choice: Critics’ Choice Movie Awards score, out of 100</li>
 </ul>
@@ -532,7 +532,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="Dataset2_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid figure-img" width="1152"></p>
+<p><img src="Dataset2_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid figure-img" alt="Scatter plot of Pixar films' Rotten Tomatoes scores by release date. Most films score highly, and Cars 2 is a low outlier." width="1152"></p>
 </figure>
 </div>
 </div>

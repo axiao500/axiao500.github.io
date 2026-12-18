@@ -74,6 +74,7 @@ Simulation
 ## Results
 
 ```{r}
+#| fig-alt: "Heatmap of the best move, hit or stand, for each hand total against each dealer card."
 by_total <- strategy |>
   mutate(
     # Hand total: an Ace (1) counts as 11 in a two-card hand
@@ -107,6 +108,7 @@ by_total |>
 ## Using Plotly
 
 ```{r}
+#| fig-alt: "Interactive heatmap of the best move for each hand total and dealer card. Hovering shows the average result of hitting and standing."
 #| fig-width: 10
 #| fig-height: 30
 library(plotly)
