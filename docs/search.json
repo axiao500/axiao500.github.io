@@ -32,7 +32,7 @@
     "href": "BlackJackslides.html#simulating-blackjack",
     "title": "Hit or Stand?",
     "section": "Simulating Blackjack",
-    "text": "Simulating Blackjack\nEvery hand is a repeated action of hit or stand?\n\nDeciding the best decision at the table is daunting, and working out the math by hand is extremely tedious.\n\n\nBy simulating this repeated action, it allows us skips the tedious math."
+    "text": "Simulating Blackjack\nEvery hand is a repeated action of hit or stand\n\nDeciding the best decision at the table is daunting, and working out the math by hand is extremely tedious.\n\n\nBy simulating this repeated action, it allows us skips the tedious math."
   },
   {
     "objectID": "BlackJackslides.html#simulation-set-up",
