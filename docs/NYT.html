@@ -9,7 +9,7 @@
 <meta name="author" content="Andy Xiao">
 <meta name="description" content="How the vocabulary of New York Times headlines shifted from 1996 to 2006">
 
-<title>New York Times headlines – Data Science: Andy Xiao</title>
+<title>New York Times headlines – Andy Xiao</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -295,7 +295,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">Data Science: Andy Xiao</span>
+    <span class="navbar-title">Andy Xiao</span>
     </a>
   </div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
@@ -342,6 +342,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <a class="nav-link" href="./BlackJackslides.html"> 
 <span class="menu-text">Blackjack Presentation</span></a>
   </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./resume.pdf"> 
+<span class="menu-text">Resume</span></a>
+  </li>  
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
@@ -363,6 +367,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#data-cleaning" id="toc-data-cleaning" class="nav-link" data-scroll-target="#data-cleaning">Data Cleaning</a></li>
   <li><a href="#visuals" id="toc-visuals" class="nav-link" data-scroll-target="#visuals">Visuals</a></li>
   <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a></li>
+  <li><a href="#sources" id="toc-sources" class="nav-link" data-scroll-target="#sources">Sources</a></li>
   </ul>
 </nav>
     </div>
@@ -576,9 +581,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span> <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div>
+<div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="NYT_files/figure-html/unnamed-chunk-7-1.png" class="img-fluid figure-img" alt="Bar chart of the 15 most common words in New York Times front-page headlines from 1996 to 2006, led by U.S." width="672"></p>
+<figcaption>Most common words in NYT front-page headlines, 1996–2006</figcaption>
 </figure>
 </div>
 </div>
@@ -604,9 +610,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div>
+<div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="NYT_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid figure-img" alt="Line chart of yearly mentions of the five most common headline words from 1996 to 2006, with spikes for iraq and war in 2003." width="672"></p>
+<figcaption>Yearly mentions of the top 5 headline words</figcaption>
 </figure>
 </div>
 </div>
@@ -616,7 +623,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="conclusion" class="level2">
 <h2 data-anchor-id="conclusion">Conclusion</h2>
 <p>Analyzing the words in these headlines shows a clear shift in what dominated the New York Times between 1996 and 2006. In the late 1990s, headlines focused mainly on domestic politics, such the impeachment of Bill Clinton, which caused the spike in “president” in 1998. After 2001, the focus shifted toward 9/11, the Bush administration and the Iraq War, with “Iraq” and “war” peaking in 2003.</p>
-<p>One limitation of this analysis is that it only counts how often words appear, not what the headlines say about them. For example, “war” is counted the same way whether a headline is about the Iraq War or a political “war” over a bill.</p>
+<p>One limitation of this analysis is that it only counts how often words appear, not what the headlines say about them. For example, “war” is counted the same way whether a headline is about the Iraq War or a different usage or war.</p>
+</section>
+<section id="sources" class="level2">
+<h2 data-anchor-id="sources">Sources</h2>
 <ul>
 <li>Data source: Jurka, T. P., Collingwood, L., Boydstun, A. E., Grossman, E., &amp; van Atteveldt, W. (2020). RTextTools: Automatic Text Classification via Supervised Learning. R package version 1.4.3. The NYTimes dataset included in the package is a sample of labeled New York Times headlines. <a href="https://CRAN.R-project.org/package=RTextTools" class="uri">https://CRAN.R-project.org/package=RTextTools</a></li>
 <li>Original source: Boydstun, A. E. (2013). Making the News: Politics, the Media, and Agenda Setting. University of Chicago Press. Boydstun compiled and hand-coded every New York Times front-page story from 1996 to 2006 as part of this research on news agenda setting. <a href="https://www.maxwell.syr.edu/research/campbell-public-affairs-institute/united-states-policy-agendas-project/datasets-and-codebooks/new-york-times-front-page" class="uri">https://www.maxwell.syr.edu/research/campbell-public-affairs-institute/united-states-policy-agendas-project/datasets-and-codebooks/new-york-times-front-page</a></li>

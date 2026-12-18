@@ -113,6 +113,7 @@ To find the best decision from this simulation we are able to create a dataframe
 We can visualize the highest expected value decision by creating a heatmap given a player's starting total and what the dealer is showing.
 
 ```{r}
+#| fig-cap: "Best move for each hand total and dealer card"
 #| fig-alt: "Heatmap of the best move"
 strategy <- hands |>
   group_by(card1, card2, dealer_card, action) |>
@@ -155,6 +156,7 @@ by_total |>
 This heatmap works as a simple cheat sheet, but it only shows which decision is better, not by how much. Some decisions are clear, while others are close calls where hitting and standing have nearly the same expected value. By using plotly, we can hover over each tile to see the expected value of hitting and standing with difference between them.
 
 ```{r}
+#| fig-cap: "Interactive version: hover over a tile to see the average result of hitting and standing"
 #| fig-alt: "Interactive heatmap of the best move for each hand total and dealer card. Hovering shows the average result of hitting and standing."
 #| fig-width: 15
 #| fig-height: 15
@@ -163,7 +165,7 @@ library(plotly)
 p <- by_total |>
   ggplot(aes(
     x = dealer_card, y = hand, fill = best,
-    # Hover label, shows when you point at a tile
+    # Hover label
     text = paste0(
       hand, " vs. dealer ", dealer_card,
       "<br>Avg. if hit: ", round(hit, 2),
@@ -187,10 +189,10 @@ ggplotly(p, tooltip = "text")
 ## Results & Conclusion
 In this project, I created a simulation to find the best decision (hit or stand) for every starting hand in blackjack. By simulating each starting hand 1,000 times, I was able to compare the expected values for stand or hit and find the best decision. Calculating the highest expected value by hand would have been very difficult and tedious, because the dealer’s final total depends on random draws and Aces can count as 1 or 11. By simulating the results, it allowed us to skip the tedious math by simply finding the average values.
 
-From this simulation, beginner Blackjack players can grasp a basic understanding of the best decision they should make based on the factors. The heatmap shows a higher concentration of stands when the dealer shows cards that frequently go over 21, commonly referred to as bust cards (2-6). Additionally, the visualization suggests to hit when the player’s total is 11 or less as there’s no risk of going over 21, and it suggests standing when the player’s total is 17 or above. These results are similar to what others have found. They closely match blackjack basic strategy, first worked out by Baldwin, Cantey, Maisel, and McDermott (1956): always hit on 11 or less, always stand on 17 or more, and with 13 to 16 stand only when the dealer shows 2 through 6 (with 12, only against 4 through 6). The few differences, such as a hard 12 against a 3 or 4 or a hard 13 against a 2, are close calls where the expected values of hitting and standing are so similar that 1,000 simulated hands are not enough to separate them.
+From this simulation, beginner Blackjack players can grasp a basic understanding of the best decision they should make based on the factors. The heatmap shows a higher concentration of stands when the dealer shows cards that frequently go over 21, commonly referred to as bust cards (2-6). Additionally, the visualization suggests to hit when the player’s total is 11 or less as there’s no risk of going over 21, and it suggests standing when the player’s total is 17 or above. These results are similar to what others have found. They closely match blackjack basic strategy (Howard, n.d.), which recommends to always hit on 11 or less and always stand on 17 or more. With 13 to 16, it recommends to stand only when the dealer shows 2 through 6. There are slight differences however most are close calls where the expected values of hitting and standing are very similar.
 
 This simulation still has its drawbacks. In many Blackjack games players can also double and split, which is not factored in this simulation. Additionally, once the player reaches 12 or more they always stand, while a real player might hit again. Despite these drawbacks, the heatmap visual provides a simple, relatively reliable cheatsheet of what the player's first action should be.
 
-## References
+## Sources
 
-Baldwin, R. R., Cantey, W. E., Maisel, H., & McDermott, J. P. (1956). The optimum strategy in blackjack. Journal of the American Statistical Association, 51(275), 429–439. <https://doi.org/10.2307/2281431>
+Howard, P. (n.d.). Optimal blackjack strategy [Course handout, Math 442]. Texas A&M University. <https://people.tamu.edu/~phoward/m442/strategy21.pdf>

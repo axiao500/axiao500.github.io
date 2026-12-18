@@ -37,6 +37,7 @@ Each row is one country in one year. The data includes 5 variables:
 
 Both Gini measures adjusts for costs shared within a household. To see how much taxes and benefits reduce inequality, we can calculate the difference between the before-tax and after-tax Gini coefficients. Some rows are missing one of the two measures, so those rows are removed. These are the five countries with the largest average difference.
 ```{r}
+#| fig-cap: "Countries where taxes and benefits reduce income inequality the most"
 #| fig-alt: "Line chart of how much taxes and benefits lower the Gini coefficient over time in the five countries with the largest reductions."
 world_difference <- income_inequality_processed |>
     mutate(difference = gini_mi_eq - gini_dhi_eq) |>
@@ -67,6 +68,7 @@ ggplot(world_difference1, aes(x = Year, y = difference, color = Entity))+
 In these five countries, taxes and government benefits have the greatest reduction in income inequality with most countries lowering the Gini coeffient by around 0.2 points after taxes and benefits.
 
 ```{r}
+#| fig-cap: "U.S. income inequality before and after taxes"
 #| fig-alt: "Line chart of U.S. income inequality before and after taxes over time, with after-tax inequality consistently lower."
 ggplot(USA_income, aes(x = Year)) +
     geom_line(aes(y = gini_dhi_eq, color = "After Tax")) + 

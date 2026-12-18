@@ -1,9 +1,11 @@
 project:
   type: website
   output-dir: docs
+  resources:
+    - resume.pdf
 
 website:
-  title: "Data Science: Andy Xiao"
+  title: "Andy Xiao"
   navbar:
     left:
       - href: index.qmd
@@ -24,6 +26,8 @@ website:
           text: Traffic Stops in Nebraska
       - href: BlackJackslides.qmd
         text: Blackjack Presentation
+      - href: resume.pdf
+        text: Resume
 
 
 format:

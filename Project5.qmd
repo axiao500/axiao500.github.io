@@ -96,7 +96,7 @@ ne_joined <- ne_map |>
   left_join(ne_pop, by = c("subregion" = "county")) |>
   mutate(stops_per_1000 = num_stops / population * 1000)
 
-#Map 1: total stops
+#total stops
 ne_joined |>
   ggplot(aes(x = long, y = lat, group = group, fill = num_stops)) +
   geom_polygon(color = "white", linewidth = 0.2) +
@@ -108,7 +108,7 @@ ne_joined |>
   ) +
   theme_void()
 
-#Map 2: stops per resident
+#stops per resident
 ne_joined |>
   ggplot(aes(x = long, y = lat, group = group, fill = stops_per_1000)) +
   geom_polygon(color = "white", linewidth = 0.2) +
@@ -128,11 +128,12 @@ From figure 2, we can see a large variation in colors and an immediate shift whe
 To see if there is an effect on the amount of traffic stops if the county is located on a highway, I mapped this data on Nebraskan counties with major US highways.
 
 ```{r}
+#| fig-cap: "Traffic stops per 1,000 people with major highways"
 #| fig-alt: "Map of traffic stops per 1,000 people by Nebraska county with interstates and U.S. highways drawn on top."
 library(sf)
 library(tigris)
 
-# Download Nebraska roads, keep only interstates (I) and U.S. highways (U)
+# Download Nebraska roads and keep only interstates (I) and U.S. highways (U)
 ne_roads <- primary_secondary_roads(state = "NE", year = 2016, progress_bar = FALSE) |>
   filter(RTTYP %in% c("I", "U"))
 
@@ -198,6 +199,7 @@ GROUP BY subject_race;
 ```
 
 ```{r}
+#| fig-cap: "Search rates by driver race in Nebraska, Washington, and Vermont"
 #| fig-alt: "Bar chart of search rates by driver race in Nebraska, Washington, and Vermont. Black and Hispanic drivers are searched more often than white drivers in all three states."
 search_by_race
 
